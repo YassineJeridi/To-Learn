@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Ads Learning Hub - Free Courses</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #0668E1 0%, #0080FB 50%, #25D366 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1C2B33;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            color: white;
+            padding: 50px 20px;
+            animation: fadeInDown 0.8s ease-out;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #e8f4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Stats Container */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #0668E1, #0080FB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #1C2B33;
+            font-weight: 500;
+        }
+
+        /* Platform Icons */
+        .platform-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .platform-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-icon:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-facebook {
+            background: #1877f2;
+        }
+
+        .icon-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .icon-whatsapp {
+            background: #25D366;
+        }
+
+        .icon-meta {
+            background: linear-gradient(135deg, #0668E1, #0080FB);
+        }
+
+        /* Section Title */
+        .section-title {
+            color: white;
+            font-size: 2rem;
+            margin: 50px 0 30px 0;
+            text-align: center;
+            font-weight: 700;
+            animation: fadeIn 1s ease-out;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Course Card */
+        .course-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid rgba(6, 104, 225, 0.1);
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #0668E1, #0080FB, #25D366);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(6, 104, 225, 0.25);
+            border-color: #0080FB;
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Card Icon */
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #0668E1, #0080FB);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(6, 104, 225, 0.3);
+        }
+
+        .course-card:hover .card-icon {
+            transform: rotate(10deg) scale(1.1);
+            box-shadow: 0 8px 30px rgba(6, 104, 225, 0.5);
+        }
+
+        .card-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        /* Special icons for different platforms */
+        .youtube-icon {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+        }
+
+        .meta-icon {
+            background: linear-gradient(135deg, #0668E1, #0080FB);
+        }
+
+        .instagram-icon {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .whatsapp-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        /* Card Title */
+        .course-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1C2B33;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        /* Platform Badge */
+        .course-card .platform {
+            display: inline-block;
+            background: linear-gradient(135deg, #e8f4ff, #f0f9ff);
+            color: #0668E1;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 1px solid rgba(6, 104, 225, 0.2);
+        }
+
+        /* Duration Badge */
+        .course-card .duration {
+            display: inline-block;
+            background: #f7f9fb;
+            color: #1C2B33;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+            font-weight: 600;
+            border: 1px solid #e8edf2;
+        }
+
+        /* Description */
+        .course-card p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        /* Features List */
+        .course-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .course-features li {
+            padding: 10px 0;
+            color: #2d3748;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .course-features li i {
+            color: #0080FB;
+            margin-right: 12px;
+            font-size: 16px;
+            min-width: 20px;
+        }
+
+        /* CTA Button */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #0668E1, #0080FB);
+            color: white;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(6, 104, 225, 0.4);
+            text-align: center;
+            margin-top: auto;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(6, 104, 225, 0.6);
+            background: linear-gradient(135deg, #0080FB, #0668E1);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: white;
+            padding: 50px 20px;
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .courses-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .course-card {
+                padding: 30px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                gap: 30px;
+                padding: 30px;
+            }
+
+            .platform-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .course-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> Meta Ads Learning Hub</h1>
+            <p>Master Facebook, Instagram, WhatsApp & Messenger advertising with these top-rated FREE courses from
+                industry-leading experts</p>
+
+            <div class="platform-icons">
+                <div class="platform-icon icon-facebook" title="Facebook Ads">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="platform-icon icon-instagram" title="Instagram Ads">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="platform-icon icon-whatsapp" title="WhatsApp Business">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="platform-icon icon-meta" title="Meta Platforms">
+                    <i class="fab fa-meta"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Free Courses</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">20+</span>
+                <span class="stat-label">Hours of Content</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Free Access</span>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fab fa-youtube"></i> YouTube Video Courses</h2>
+        <div class="courses-grid">
+            <!-- Course 1: Ben Heath -->
+            <div class="course-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>The BEST Facebook Ads Tutorial for Beginners 2025</h3>
+                <span class="platform">Ben Heath</span>
+                <span class="duration"><i class="far fa-clock"></i> 1h 14m</span>
+                <p>Comprehensive full guide covering campaign structure, targeting, bidding strategies, ad tracking, and
+                    optimization. Perfect for complete beginners.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Complete beginner to advanced</li>
+                    <li><i class="fas fa-check-circle"></i> $100M+ experience shared</li>
+                    <li><i class="fas fa-check-circle"></i> Step-by-step walkthrough</li>
+                    <li><i class="fas fa-check-circle"></i> Real campaign examples</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=BZrio_G_1Cs" target="_blank" class="btn-primary">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <!-- Course 2: Santrel Media -->
+            <div class="course-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>Facebook Ads Tutorial 2025</h3>
+                <span class="platform">Santrel Media</span>
+                <span class="duration"><i class="far fa-clock"></i> 21 mins</span>
+                <p>Learn how to create and manage ads on Facebook using the new Meta Ads Manager. Includes pixel setup
+                    with Shopify integration.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Meta Ads Manager setup</li>
+                    <li><i class="fas fa-check-circle"></i> Pixel installation guide</li>
+                    <li><i class="fas fa-check-circle"></i> Campaign creation</li>
+                    <li><i class="fas fa-check-circle"></i> E-commerce focused</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=jGyo2BJYg3A" target="_blank" class="btn-primary">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <!-- Course 3: Learn With Shopify -->
+            <div class="course-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>The COMPLETE Facebook Ads Tutorial 2025</h3>
+                <span class="platform">Learn With Shopify</span>
+                <span class="duration"><i class="far fa-clock"></i> 11 mins</span>
+                <p>Master Facebook ads with latest strategies for budgeting, targeting, A/B testing, tracking, and
+                    scaling campaigns even on small budgets.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Campaign fundamentals</li>
+                    <li><i class="fas fa-check-circle"></i> Budget optimization</li>
+                    <li><i class="fas fa-check-circle"></i> Scaling strategies</li>
+                    <li><i class="fas fa-check-circle"></i> ROI maximization</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=zqHH39utmoI" target="_blank" class="btn-primary">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <!-- Course 4: Neil Patel -->
+            <div class="course-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>The Only Facebook Ads Tutorial You Need for 2025</h3>
+                <span class="platform">Neil Patel</span>
+                <span class="duration"><i class="far fa-clock"></i> 5 mins</span>
+                <p>Proven system from managing $1B+ in ad spend. Learn compelling offers, winning ad formats, and pixel
+                    conditioning to maximize ROI.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> $1B+ experience</li>
+                    <li><i class="fas fa-check-circle"></i> Meta Ad Library tactics</li>
+                    <li><i class="fas fa-check-circle"></i> UGC content strategy</li>
+                    <li><i class="fas fa-check-circle"></i> Quick & actionable</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=mZWJCjhZanQ" target="_blank" class="btn-primary">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <!-- Course 5: BrezScales -->
+            <div class="course-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>Beginners Guide to Facebook Ads 2025</h3>
+                <span class="platform">BrezScales</span>
+                <span class="duration"><i class="far fa-clock"></i> 14 mins</span>
+                <p>Freelance and brand scaling focused tutorial covering essential Facebook advertising strategies for
+                    entrepreneurs and marketers.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Freelancer focused</li>
+                    <li><i class="fas fa-check-circle"></i> Brand scaling tactics</li>
+                    <li><i class="fas fa-check-circle"></i> Practical approach</li>
+                    <li><i class="fas fa-check-circle"></i> Beginner-friendly</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=0i1l4F65KIA" target="_blank" class="btn-primary">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-laptop-code"></i> E-Learning Platform Courses</h2>
+        <div class="courses-grid">
+            <!-- Meta Blueprint -->
+            <div class="course-card">
+                <div class="card-icon meta-icon">
+                    <i class="fab fa-meta"></i>
+                </div>
+                <h3>Meta Blueprint</h3>
+                <span class="platform">Official Meta Platform</span>
+                <span class="duration"><i class="far fa-clock"></i> Self-paced</span>
+                <p>Meta's official training platform with 100+ free courses covering Facebook, Instagram, Messenger, and
+                    WhatsApp advertising with official certification.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> 100+ free courses</li>
+                    <li><i class="fas fa-check-circle"></i> Official Meta certification</li>
+                    <li><i class="fas fa-check-circle"></i> 15-30 min modules</li>
+                    <li><i class="fas fa-check-circle"></i> All skill levels</li>
+                </ul>
+                <a href="https://www.facebookblueprint.com/student/catalog" target="_blank" class="btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Coursera -->
+            <div class="course-card">
+                <div class="card-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Advertising with Facebook</h3>
+                <span class="platform">Coursera</span>
+                <span class="duration"><i class="far fa-clock"></i> ~20 hours</span>
+                <p>Comprehensive structured course on Meta Ads Manager, campaign structure, audience targeting, and
+                    performance optimization with hands-on projects.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Structured curriculum</li>
+                    <li><i class="fas fa-check-circle"></i> Free to audit</li>
+                    <li><i class="fas fa-check-circle"></i> Video lessons + quizzes</li>
+                    <li><i class="fas fa-check-circle"></i> Certificate available</li>
+                </ul>
+                <a href="https://www.coursera.org/learn/advertising-with-facebook" target="_blank" class="btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Udemy Lead Generation -->
+            <div class="course-card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Meta Lead Generation Ads 2025</h3>
+                <span class="platform">Udemy</span>
+                <span class="duration"><i class="far fa-clock"></i> Complete Course</span>
+                <p>Create powerful Facebook, Instagram, and Messenger lead ads to boost your Meta marketing and generate
+                    more customers with proven strategies.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Lead form campaigns</li>
+                    <li><i class="fas fa-check-circle"></i> Multi-platform (FB, IG, Messenger)</li>
+                    <li><i class="fas fa-check-circle"></i> Customer acquisition focus</li>
+                    <li><i class="fas fa-check-circle"></i> Beginner-friendly</li>
+                </ul>
+                <a href="https://www.udemy.com/course/meta-lead-generation-ads/" target="_blank" class="btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- HubSpot Academy - Instagram -->
+            <div class="course-card">
+                <div class="card-icon instagram-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>Instagram Marketing and Ads</h3>
+                <span class="platform">HubSpot Academy</span>
+                <span class="duration"><i class="far fa-clock"></i> 47 mins</span>
+                <p>Build effective Instagram marketing strategy, create engaging content, and master Instagram ad
+                    campaigns using Meta Business Manager.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> 7 lessons</li>
+                    <li><i class="fas fa-check-circle"></i> Meta Business Suite</li>
+                    <li><i class="fas fa-check-circle"></i> Ad optimization</li>
+                    <li><i class="fas fa-check-circle"></i> Free certification</li>
+                </ul>
+                <a href="https://academy.hubspot.com/courses/instagram-marketing" target="_blank" class="btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Alison -->
+            <div class="course-card">
+                <div class="card-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Facebook Advertising for Beginners</h3>
+                <span class="platform">Alison</span>
+                <span class="duration"><i class="far fa-clock"></i> 3 hours</span>
+                <p>Learn to set up and run your first Facebook Ads campaign with clear modules, video lessons, and final
+                    assessment with certification.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> 9 modules</li>
+                    <li><i class="fas fa-check-circle"></i> Video format</li>
+                    <li><i class="fas fa-check-circle"></i> Final assessment</li>
+                    <li><i class="fas fa-check-circle"></i> Free certificate</li>
+                </ul>
+                <a href="https://alison.com/course/facebook-advertising-for-beginners" target="_blank"
+                    class="btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.3rem; margin-bottom: 15px; font-weight: 600;">🚀 Start Your Meta Ads Journey Today
+            </p>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">All 10 Courses Are 100% FREE!</p>
+            <div class="platform-icons" style="margin: 25px 0;">
+                <div class="platform-icon icon-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="platform-icon icon-instagram">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="platform-icon icon-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="platform-icon icon-meta">
+                    <i class="fab fa-meta"></i>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.95rem;">Built with ❤️ by <strong>Redix Digital Solutions</strong>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.9;">Last Updated: November 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.course-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Click tracking
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const courseName = this.closest('.course-card').querySelector('h3').textContent;
+                const platform = this.closest('.course-card').querySelector('.platform').textContent;
+                console.log(`📚 Course clicked: ${courseName} on ${platform}`);
+
+                // Track in localStorage
+                const courseViews = JSON.parse(localStorage.getItem('courseViews') || '{}');
+                courseViews[courseName] = (courseViews[courseName] || 0) + 1;
+                localStorage.setItem('courseViews', JSON.stringify(courseViews));
+            });
+        });
+
+        // Animate stats counter
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const target = num.textContent;
+                        let current = 0;
+                        const increment = target.includes('+') ? 1 : target === '100%' ? 5 : 1;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (target.includes('+')) {
+                                if (current >= 20) {
+                                    num.textContent = '20+';
+                                    clearInterval(timer);
+                                } else {
+                                    num.textContent = current + '+';
+                                }
+                            } else if (target === '100%') {
+                                if (current >= 100) {
+                                    num.textContent = '100%';
+                                    clearInterval(timer);
+                                } else {
+                                    num.textContent = current + '%';
+                                }
+                            } else {
+                                if (current >= 10) {
+                                    num.textContent = '10';
+                                    clearInterval(timer);
+                                } else {
+                                    num.textContent = current;
+                                }
+                            }
+                        }, 80);
+                    });
+                }
+            });
+        });
+
+        const statsContainer = document.querySelector('.stats-container');
+        if (statsContainer) {
+            statsObserver.observe(statsContainer);
+        }
+
+        // Platform icon hover effect
+        document.querySelectorAll('.platform-icon').forEach(icon => {
+            icon.addEventListener('mouseenter', function () {
+                this.style.animation = 'pulse 0.5s ease';
+            });
+            icon.addEventListener('animationend', function () {
+                this.style.animation = '';
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.querySelectorAll('.btn-primary:focus').forEach(btn => {
+                    btn.style.outline = '3px solid rgba(6, 104, 225, 0.5)';
+                    btn.style.outlineOffset = '3px';
+                });
+            }
+        });
+
+        // Log page info
+        console.log('%c🎓 Meta Ads Learning Hub', 'font-size: 20px; font-weight: bold; color: #0668E1;');
+        console.log('%c✅ Total courses: 10', 'font-size: 14px; color: #25D366;');
+        console.log('%c🚀 Developed by Redix Digital Solutions', 'font-size: 12px; color: #1C2B33;');
+    </script>
+</body>
+
+</html>
