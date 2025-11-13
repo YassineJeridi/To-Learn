@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meta Ads Learning Hub - Free Courses</title>
+    <title>Free Learning Hub - Meta Ads, Cybersecurity, Data Analytics & SEO</title>
+    <meta name="description"
+        content="Comprehensive collection of free courses for Meta Ads, Cybersecurity, Data Analytics, and SEO. 100% free access to premium training.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -52,7 +54,7 @@
         header p {
             font-size: 1.2rem;
             opacity: 0.95;
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto;
             line-height: 1.6;
         }
@@ -214,6 +216,34 @@
             box-shadow: 0 20px 60px rgba(220, 38, 38, 0.25);
         }
 
+        /* Data Analytics Card Variant */
+        .data-card {
+            border-color: rgba(52, 168, 83, 0.2);
+        }
+
+        .data-card::before {
+            background: linear-gradient(90deg, #34A853, #0F9D58, #0F9D58);
+        }
+
+        .data-card:hover {
+            border-color: #34A853;
+            box-shadow: 0 20px 60px rgba(52, 168, 83, 0.25);
+        }
+
+        /* SEO Card Variant */
+        .seo-card {
+            border-color: rgba(249, 115, 22, 0.2);
+        }
+
+        .seo-card::before {
+            background: linear-gradient(90deg, #f97316, #fb923c, #fdba74);
+        }
+
+        .seo-card:hover {
+            border-color: #f97316;
+            box-shadow: 0 20px 60px rgba(249, 115, 22, 0.25);
+        }
+
         /* Card Icon */
         .card-icon {
             width: 70px;
@@ -271,6 +301,22 @@
             background: linear-gradient(135deg, #00843D, #006633);
         }
 
+        .data-icon {
+            background: linear-gradient(135deg, #34A853, #0F9D58);
+        }
+
+        .seo-icon {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+        }
+
+        .semrush-icon {
+            background: linear-gradient(135deg, #FF642D, #FF8A5C);
+        }
+
+        .linkedin-icon {
+            background: linear-gradient(135deg, #0077B5, #00A0DC);
+        }
+
         /* Card Title */
         .course-card h3 {
             font-size: 1.5rem;
@@ -297,6 +343,18 @@
             background: linear-gradient(135deg, #fee2e2, #fef2f2);
             color: #dc2626;
             border-color: rgba(220, 38, 38, 0.2);
+        }
+
+        .data-badge {
+            background: linear-gradient(135deg, #d1f2eb, #e8f8f5);
+            color: #0F9D58;
+            border-color: rgba(15, 157, 88, 0.2);
+        }
+
+        .seo-badge {
+            background: linear-gradient(135deg, #ffedd5, #fed7aa);
+            color: #f97316;
+            border-color: rgba(249, 115, 22, 0.2);
         }
 
         /* Duration Badge */
@@ -346,6 +404,14 @@
             color: #dc2626;
         }
 
+        .data-card .course-features li i {
+            color: #34A853;
+        }
+
+        .seo-card .course-features li i {
+            color: #f97316;
+        }
+
         /* CTA Button */
         .btn-primary {
             display: inline-block;
@@ -381,6 +447,26 @@
         .btn-cyber:hover {
             background: linear-gradient(135deg, #ef4444, #dc2626);
             box-shadow: 0 8px 30px rgba(220, 38, 38, 0.6);
+        }
+
+        .btn-data {
+            background: linear-gradient(135deg, #34A853, #0F9D58);
+            box-shadow: 0 5px 20px rgba(52, 168, 83, 0.4);
+        }
+
+        .btn-data:hover {
+            background: linear-gradient(135deg, #0F9D58, #34A853);
+            box-shadow: 0 8px 30px rgba(52, 168, 83, 0.6);
+        }
+
+        .btn-seo {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-seo:hover {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+            box-shadow: 0 8px 30px rgba(249, 115, 22, 0.6);
         }
 
         /* Footer */
@@ -510,9 +596,9 @@
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-graduation-cap"></i> Meta Ads Learning Hub</h1>
-            <p>Master Facebook, Instagram, WhatsApp & Messenger advertising with these top-rated FREE courses from
-                industry-leading experts</p>
+            <h1><i class="fas fa-graduation-cap"></i> Free Learning Hub</h1>
+            <p>Master Meta Ads, Cybersecurity, Data Analytics & SEO with these top-rated FREE courses from
+                industry-leading experts and platforms</p>
 
             <div class="platform-icons">
                 <div class="platform-icon icon-facebook" title="Facebook Ads">
@@ -532,11 +618,11 @@
 
         <div class="stats-container">
             <div class="stat-item">
-                <span class="stat-number">10</span>
+                <span class="stat-number">23</span>
                 <span class="stat-label">Free Courses</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number">20+</span>
+                <span class="stat-number">150+</span>
                 <span class="stat-label">Hours of Content</span>
             </div>
             <div class="stat-item">
@@ -545,7 +631,8 @@
             </div>
         </div>
 
-        <h2 class="section-title"><i class="fab fa-youtube"></i> YouTube Video Courses</h2>
+        <!-- META ADS SECTION -->
+        <h2 class="section-title"><i class="fab fa-youtube"></i> Meta Ads - YouTube Video Courses</h2>
         <div class="courses-grid">
             <!-- Course 1: Ben Heath -->
             <div class="course-card">
@@ -653,7 +740,7 @@
             </div>
         </div>
 
-        <h2 class="section-title"><i class="fas fa-laptop-code"></i> E-Learning Platform Courses</h2>
+        <h2 class="section-title"><i class="fas fa-laptop-code"></i> Meta Ads - E-Learning Platform Courses</h2>
         <div class="courses-grid">
             <!-- Meta Blueprint -->
             <div class="course-card">
@@ -762,10 +849,10 @@
             </div>
         </div>
 
-        <!-- NEW CYBERSECURITY SECTION -->
+        <!-- CYBERSECURITY SECTION -->
         <div class="section-divider"></div>
 
-        <h2 class="section-title"><i class="fas fa-shield-alt"></i> Bonus: Free Cybersecurity Courses</h2>
+        <h2 class="section-title"><i class="fas fa-shield-alt"></i> Cybersecurity Courses</h2>
         <div class="courses-grid">
             <!-- Cisco Ethical Hacker -->
             <div class="course-card cyber-card">
@@ -833,10 +920,234 @@
             </div>
         </div>
 
+        <!-- GOOGLE DATA ANALYTICS SECTION -->
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fas fa-chart-line"></i> Google Data Analytics Courses</h2>
+        <div class="courses-grid">
+            <!-- Skillshop -->
+            <div class="course-card data-card">
+                <div class="card-icon google-icon">
+                    <i class="fab fa-google"></i>
+                </div>
+                <h3>Google Skillshop Analytics Training</h3>
+                <span class="platform data-badge">Google Skillshop</span>
+                <span class="duration"><i class="far fa-clock"></i> Self-paced</span>
+                <p>Master Google tools with official training from Google product experts. Learn Google Ads, Analytics,
+                    and Marketing Platform with free certifications.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Official Google training</li>
+                    <li><i class="fas fa-check-circle"></i> Product certifications</li>
+                    <li><i class="fas fa-check-circle"></i> Self-paced learning</li>
+                    <li><i class="fas fa-check-circle"></i> 100% free access</li>
+                </ul>
+                <a href="https://skillshop.withgoogle.com/" target="_blank" class="btn-primary btn-data">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Coursera Google Data Analytics -->
+            <div class="course-card data-card">
+                <div class="card-icon google-icon">
+                    <i class="fab fa-google"></i>
+                </div>
+                <h3>Google Data Analytics Professional Certificate</h3>
+                <span class="platform data-badge">Coursera</span>
+                <span class="duration"><i class="far fa-clock"></i> 6 months</span>
+                <p>Get on the fast track to a career in Data Analytics. Learn data cleaning, analysis, visualization
+                    using spreadsheets, SQL, R programming, and Tableau. 3M+ already enrolled!</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> 8 courses + capstone project</li>
+                    <li><i class="fas fa-check-circle"></i> No degree required</li>
+                    <li><i class="fas fa-check-circle"></i> Job-ready skills</li>
+                    <li><i class="fas fa-check-circle"></i> Free 7-day trial</li>
+                </ul>
+                <a href="https://www.coursera.org/professional-certificates/google-data-analytics" target="_blank"
+                    class="btn-primary btn-data">
+                    Start Free Trial <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- LinkedIn Learning -->
+            <div class="course-card data-card">
+                <div class="card-icon linkedin-icon">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+                <h3>Google Analytics Courses</h3>
+                <span class="platform data-badge">LinkedIn Learning</span>
+                <span class="duration"><i class="far fa-clock"></i> Various</span>
+                <p>Explore comprehensive Google Analytics training courses on LinkedIn Learning. From beginner to
+                    advanced, master web analytics and data-driven decision making.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Multiple course options</li>
+                    <li><i class="fas fa-check-circle"></i> Expert instructors</li>
+                    <li><i class="fas fa-check-circle"></i> Certificates of completion</li>
+                    <li><i class="fas fa-check-circle"></i> Free trial available</li>
+                </ul>
+                <a href="https://www.linkedin.com/learning/topics/google-analytics" target="_blank"
+                    class="btn-primary btn-data">
+                    Explore Courses <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- SEO COURSES SECTION -->
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fas fa-search"></i> Search Engine Optimization (SEO) Courses</h2>
+        <div class="courses-grid">
+            <!-- Coursera SEO -->
+            <div class="course-card seo-card">
+                <div class="card-icon seo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>SEO Specialization</h3>
+                <span class="platform seo-badge">Coursera</span>
+                <span class="duration"><i class="far fa-clock"></i> 4 months</span>
+                <p>Master SEO fundamentals with this comprehensive specialization. Learn keyword research, on-page
+                    optimization, link building, and analytics from UC Davis.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> 5 course series</li>
+                    <li><i class="fas fa-check-circle"></i> University-level content</li>
+                    <li><i class="fas fa-check-circle"></i> Hands-on projects</li>
+                    <li><i class="fas fa-check-circle"></i> Free to audit</li>
+                </ul>
+                <a href="https://www.coursera.org/specializations/seo" target="_blank" class="btn-primary btn-seo">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Semrush Academy -->
+            <div class="course-card seo-card">
+                <div class="card-icon semrush-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>SEO Fundamentals Course</h3>
+                <span class="platform seo-badge">Semrush Academy</span>
+                <span class="duration"><i class="far fa-clock"></i> 3 hours</span>
+                <p>Learn SEO basics from industry experts at Semrush Academy. Master technical SEO, content
+                    optimization, and ranking strategies with free certification.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Industry expert training</li>
+                    <li><i class="fas fa-check-circle"></i> Free certification</li>
+                    <li><i class="fas fa-check-circle"></i> Practical techniques</li>
+                    <li><i class="fas fa-check-circle"></i> Tool demonstrations</li>
+                </ul>
+                <a href="https://www.semrush.com/academy/courses/seo/" target="_blank" class="btn-primary btn-seo">
+                    Get Certified <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- HubSpot SEO I -->
+            <div class="course-card seo-card">
+                <div class="card-icon seo-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>SEO Training Course</h3>
+                <span class="platform seo-badge">HubSpot Academy</span>
+                <span class="duration"><i class="far fa-clock"></i> 4 hours</span>
+                <p>Build a solid SEO foundation with HubSpot's comprehensive training. Learn keyword strategy, content
+                    optimization, and link building tactics.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> 6 lessons included</li>
+                    <li><i class="fas fa-check-circle"></i> Free certification</li>
+                    <li><i class="fas fa-check-circle"></i> Actionable strategies</li>
+                    <li><i class="fas fa-check-circle"></i> Expert instructors</li>
+                </ul>
+                <a href="https://academy.hubspot.com/courses/seo-training" target="_blank" class="btn-primary btn-seo">
+                    Start Course <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- HubSpot SEO II -->
+            <div class="course-card seo-card">
+                <div class="card-icon seo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Advanced SEO Course (SEO II)</h3>
+                <span class="platform seo-badge">HubSpot Academy</span>
+                <span class="duration"><i class="far fa-clock"></i> 2 hours</span>
+                <p>Take your SEO skills to the next level with advanced strategies. Learn technical SEO, international
+                    SEO, and advanced analytics techniques.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Advanced tactics</li>
+                    <li><i class="fas fa-check-circle"></i> Technical SEO focus</li>
+                    <li><i class="fas fa-check-circle"></i> Free certification</li>
+                    <li><i class="fas fa-check-circle"></i> Real-world examples</li>
+                </ul>
+                <a href="https://academy.hubspot.com/courses/seo-ii" target="_blank" class="btn-primary btn-seo">
+                    Advanced Training <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- YouTube SEO 1 -->
+            <div class="course-card seo-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>Complete SEO Course for Beginners 2024</h3>
+                <span class="platform seo-badge">Ahrefs (YouTube)</span>
+                <span class="duration"><i class="far fa-clock"></i> 3+ hours</span>
+                <p>Comprehensive SEO tutorial from Ahrefs covering keyword research, on-page optimization, link
+                    building, and technical SEO for complete beginners.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Step-by-step guide</li>
+                    <li><i class="fas fa-check-circle"></i> Tool demonstrations</li>
+                    <li><i class="fas fa-check-circle"></i> Practical examples</li>
+                    <li><i class="fas fa-check-circle"></i> 100% free</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=_s2h7X-c2jE" target="_blank" class="btn-primary btn-seo">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <!-- YouTube SEO 2 -->
+            <div class="course-card seo-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>SEO for Beginners Tutorial</h3>
+                <span class="platform seo-badge">Semrush (YouTube)</span>
+                <span class="duration"><i class="far fa-clock"></i> 1 hour</span>
+                <p>Learn SEO fundamentals with Semrush's beginner-friendly tutorial. Understand search engines, ranking
+                    factors, and how to optimize your website.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Beginner-friendly</li>
+                    <li><i class="fas fa-check-circle"></i> Clear explanations</li>
+                    <li><i class="fas fa-check-circle"></i> Tool walkthroughs</li>
+                    <li><i class="fas fa-check-circle"></i> Quick learning</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=39o0uYPo4jU" target="_blank" class="btn-primary btn-seo">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+
+            <!-- YouTube SEO 3 -->
+            <div class="course-card seo-card">
+                <div class="card-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <h3>SEO Full Course 2024</h3>
+                <span class="platform seo-badge">Simplilearn (YouTube)</span>
+                <span class="duration"><i class="far fa-clock"></i> 4+ hours</span>
+                <p>Complete SEO training covering everything from basics to advanced techniques. Master keyword
+                    research, content optimization, and ranking strategies.</p>
+                <ul class="course-features">
+                    <li><i class="fas fa-check-circle"></i> Comprehensive coverage</li>
+                    <li><i class="fas fa-check-circle"></i> Beginner to advanced</li>
+                    <li><i class="fas fa-check-circle"></i> Real-world projects</li>
+                    <li><i class="fas fa-check-circle"></i> Free certification</li>
+                </ul>
+                <a href="https://youtu.be/-B58GgsehKQ" target="_blank" class="btn-primary btn-seo">
+                    Watch Now <i class="fas fa-play"></i>
+                </a>
+            </div>
+        </div>
+
         <footer>
             <p style="font-size: 1.3rem; margin-bottom: 15px; font-weight: 600;">🚀 Start Your Learning Journey Today
             </p>
-            <p style="font-size: 1.1rem; margin-bottom: 20px;">13 Premium Courses - All 100% FREE!</p>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">23 Premium Courses - All 100% FREE!</p>
             <div class="platform-icons" style="margin: 25px 0;">
                 <div class="platform-icon icon-facebook">
                     <i class="fab fa-facebook-f"></i>
@@ -902,12 +1213,12 @@
                     numbers.forEach(num => {
                         const target = num.textContent;
                         let current = 0;
-                        const increment = target.includes('+') ? 1 : target === '100%' ? 5 : 1;
+                        const increment = target.includes('+') ? 5 : target === '100%' ? 5 : 1;
                         const timer = setInterval(() => {
                             current += increment;
                             if (target.includes('+')) {
-                                if (current >= 20) {
-                                    num.textContent = '20+';
+                                if (current >= 150) {
+                                    num.textContent = '150+';
                                     clearInterval(timer);
                                 } else {
                                     num.textContent = current + '+';
@@ -920,14 +1231,14 @@
                                     num.textContent = current + '%';
                                 }
                             } else {
-                                if (current >= 10) {
-                                    num.textContent = '10';
+                                if (current >= 23) {
+                                    num.textContent = '23';
                                     clearInterval(timer);
                                 } else {
                                     num.textContent = current;
                                 }
                             }
-                        }, 80);
+                        }, 50);
                     });
                 }
             });
@@ -959,8 +1270,9 @@
         });
 
         // Log page info
-        console.log('%c🎓 Meta Ads & Cybersecurity Learning Hub', 'font-size: 20px; font-weight: bold; color: #0668E1;');
-        console.log('%c✅ Total courses: 13 (10 Meta Ads + 3 Cybersecurity)', 'font-size: 14px; color: #25D366;');
+        console.log('%c🎓 Free Learning Hub - Comprehensive Course Collection', 'font-size: 20px; font-weight: bold; color: #0668E1;');
+        console.log('%c✅ Total courses: 23', 'font-size: 14px; color: #25D366;');
+        console.log('%c📚 Categories: Meta Ads, Cybersecurity, Data Analytics, SEO', 'font-size: 12px; color: #1C2B33;');
         console.log('%c🚀 Developed by Redix Digital Solutions', 'font-size: 12px; color: #1C2B33;');
     </script>
 </body>
